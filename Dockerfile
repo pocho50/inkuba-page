@@ -3,7 +3,7 @@ FROM node:24.22.1-bookworm-slim AS builder
 WORKDIR /app
 
 COPY . .
-RUN npm ci && npm run build
+RUN corepack enable && pnpm install --frozen-lockfile && pnpm run build
 
 FROM node:24.22.1-bookworm-slim
 
