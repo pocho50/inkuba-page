@@ -1,0 +1,8 @@
+onlyBuiltDependencies:
+  - better-sqlite3
+  - esbuild
+  - sharp
+  - '@parcel/watcher'
+  - '@tailwindcss/oxide'
+  - unrs-resolver
+  - vue-demi

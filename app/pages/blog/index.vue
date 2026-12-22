@@ -1,21 +1,21 @@
 <script setup lang="ts">
-import { formatDate } from "~/utils/formatDate";
+import { formatDate } from '~/utils/formatDate'
 
-const { data: articles } = await useAsyncData("blog-list", () =>
-  queryCollection("blog")
-    .order("date", "DESC")
+const { data: articles } = await useAsyncData('blog-list', () =>
+  queryCollection('blog')
+    .order('date', 'DESC')
     .all()
-    .then((articles) => articles.filter((article) => !article.draft)),
-);
+    .then(articles => articles.filter(article => !article.draft))
+)
 
 useSeoMeta({
-  title: "Blog | Inkuba",
-  ogTitle: "Blog | Inkuba",
+  title: 'Blog | Inkuba',
+  ogTitle: 'Blog | Inkuba',
   description:
-    "Exploramos tendencias, compartimos conocimiento y documentamos nuestro camino en el desarrollo de software y la inteligencia artificial.",
+    'Exploramos tendencias, compartimos conocimiento y documentamos nuestro camino en el desarrollo de software y la inteligencia artificial.',
   ogDescription:
-    "Exploramos tendencias, compartimos conocimiento y documentamos nuestro camino en el desarrollo de software y la inteligencia artificial.",
-});
+    'Exploramos tendencias, compartimos conocimiento y documentamos nuestro camino en el desarrollo de software y la inteligencia artificial.'
+})
 </script>
 
 <template>
@@ -61,7 +61,11 @@ useSeoMeta({
 
           <div class="flex flex-1 flex-col gap-3 p-5">
             <div class="flex items-center justify-between gap-3">
-              <UBadge :label="article.category" variant="subtle" size="sm" />
+              <UBadge
+                :label="article.category"
+                variant="subtle"
+                size="sm"
+              />
               <span class="text-xs text-muted">{{
                 formatDate(article.date)
               }}</span>
@@ -81,13 +85,19 @@ useSeoMeta({
               class="mt-2 flex items-center gap-1 text-sm font-medium text-primary opacity-0 transition-all duration-300 group-hover:opacity-100 group-hover:translate-x-1"
             >
               Leer artículo
-              <UIcon name="i-lucide-arrow-right" class="size-4" />
+              <UIcon
+                name="i-lucide-arrow-right"
+                class="size-4"
+              />
             </div>
           </div>
         </NuxtLink>
       </div>
 
-      <div v-else class="py-20 text-center">
+      <div
+        v-else
+        class="py-20 text-center"
+      >
         <UIcon
           name="i-lucide-notebook-pen"
           class="mx-auto size-12 text-muted"

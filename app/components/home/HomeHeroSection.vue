@@ -1,9 +1,9 @@
 <script setup lang="ts">
 defineProps<{
-  title?: string;
-  description?: string;
-  image?: string;
-}>();
+  title?: string
+  description?: string
+  image?: string
+}>()
 </script>
 
 <template>
@@ -16,7 +16,11 @@ defineProps<{
       />
     </div>
 
-    <AppHeroHeader :title="title || ''" :description="description" :image="image">
+    <AppHeroHeader
+      :title="title || ''"
+      :description="description"
+      :image="image"
+    >
       <template #background>
         <HeroBackground />
       </template>

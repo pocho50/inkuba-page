@@ -1,13 +1,13 @@
 <script setup lang="ts">
 const props = defineProps<{
-  title: string;
-  description: string;
-  icon: string;
-  delay?: number;
-}>();
+  title: string
+  description: string
+  icon: string
+  delay?: number
+}>()
 
-const cardRef = ref<HTMLElement | null>(null);
-const isVisible = ref(false);
+const cardRef = ref<HTMLElement | null>(null)
+const isVisible = ref(false)
 
 onMounted(() => {
   const observer = new IntersectionObserver(
@@ -15,23 +15,23 @@ onMounted(() => {
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
           setTimeout(() => {
-            isVisible.value = true;
-          }, props.delay || 0);
-          observer.unobserve(entry.target);
+            isVisible.value = true
+          }, props.delay || 0)
+          observer.unobserve(entry.target)
         }
-      });
+      })
     },
-    { threshold: 0.15 },
-  );
+    { threshold: 0.15 }
+  )
 
   if (cardRef.value) {
-    observer.observe(cardRef.value);
+    observer.observe(cardRef.value)
   }
 
   onUnmounted(() => {
-    observer.disconnect();
-  });
-});
+    observer.disconnect()
+  })
+})
 </script>
 
 <template>
@@ -48,7 +48,10 @@ onMounted(() => {
       <div
         class="flex size-11 shrink-0 items-center justify-center rounded-lg border border-primary/20 bg-primary/10 transition-all duration-300 group-hover:scale-110 group-hover:border-primary/40 group-hover:bg-primary/20"
       >
-        <UIcon :name="icon" class="size-5 text-primary" />
+        <UIcon
+          :name="icon"
+          class="size-5 text-primary"
+        />
       </div>
       <h3 class="text-lg font-semibold text-highlighted">
         {{ title }}

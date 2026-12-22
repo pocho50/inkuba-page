@@ -1,14 +1,14 @@
 <script setup lang="ts">
-import { formatInlineTitle } from "~/utils/formatInlineTitle";
+import { formatInlineTitle } from '~/utils/formatInlineTitle'
 
 defineProps<{
   section: {
-    title: string;
-    description: string;
-    reasons: Array<{ title: string; description: string; icon: string }>;
-    highlights: Array<{ label: string; description: string }>;
-  };
-}>();
+    title: string
+    description: string
+    reasons: Array<{ title: string, description: string, icon: string }>
+    highlights: Array<{ label: string, description: string }>
+  }
+}>()
 </script>
 
 <template>
@@ -18,7 +18,7 @@ defineProps<{
     class="relative overflow-hidden"
     :ui="{
       title: 'text-left',
-      description: 'text-left',
+      description: 'text-left'
     }"
   >
     <div
@@ -31,7 +31,10 @@ defineProps<{
           name="i-simple-icons-vuedotjs"
           class="size-10 text-[#4FC08D] transition-transform duration-500 hover:rotate-12"
         />
-        <UIcon name="i-lucide-plus" class="size-4 text-muted" />
+        <UIcon
+          name="i-lucide-plus"
+          class="size-4 text-muted"
+        />
         <UIcon
           name="i-simple-icons-nuxtdotjs"
           class="size-10 text-[#00DC82] transition-transform duration-500 hover:rotate-12"
@@ -60,7 +63,10 @@ defineProps<{
           <div
             class="flex size-11 shrink-0 items-center justify-center rounded-lg border border-primary/20 bg-primary/10 transition-all duration-300 group-hover:scale-110 group-hover:bg-primary/20"
           >
-            <UIcon :name="reason.icon" class="size-5 text-primary" />
+            <UIcon
+              :name="reason.icon"
+              class="size-5 text-primary"
+            />
           </div>
           <h4 class="text-lg font-semibold text-highlighted">
             {{ reason.title }}

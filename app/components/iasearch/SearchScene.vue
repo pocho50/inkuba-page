@@ -1,73 +1,83 @@
 <script setup lang="ts">
-import ProductVisual from "./ProductVisual.vue";
+import ProductVisual from './ProductVisual.vue'
 
-const props = defineProps<{ playOnView?: boolean }>();
+const props = defineProps<{ playOnView?: boolean }>()
 
-const scene = ref<HTMLElement | null>(null);
-const paused = ref(props.playOnView);
-let observer: IntersectionObserver | undefined;
+const scene = ref<HTMLElement | null>(null)
+const paused = ref(props.playOnView)
+let observer: IntersectionObserver | undefined
 
 onMounted(() => {
-  if (!paused.value || !scene.value) return;
-  if (!("IntersectionObserver" in window)) {
-    paused.value = false;
-    return;
+  if (!paused.value || !scene.value) return
+  if (!('IntersectionObserver' in window)) {
+    paused.value = false
+    return
   }
   observer = new IntersectionObserver(
     ([entry]) => {
-      if (!entry?.isIntersecting) return;
-      paused.value = false;
-      observer?.disconnect();
+      if (!entry?.isIntersecting) return
+      paused.value = false
+      observer?.disconnect()
     },
-    { threshold: 0.35 },
-  );
-  observer.observe(scene.value);
-});
+    { threshold: 0.35 }
+  )
+  observer.observe(scene.value)
+})
 
-onBeforeUnmount(() => observer?.disconnect());
+onBeforeUnmount(() => observer?.disconnect())
 
 const products = [
   {
-    name: "Smartband deportiva",
-    detail: "Actividad diaria",
-    image: "band" as const,
+    name: 'Smartband deportiva',
+    detail: 'Actividad diaria',
+    image: 'band' as const
   },
   {
-    name: "Barra de pilates",
-    detail: "Entrenamiento en casa",
-    image: "bar" as const,
+    name: 'Barra de pilates',
+    detail: 'Entrenamiento en casa',
+    image: 'bar' as const
   },
   {
-    name: "Pesas de muñeca",
-    detail: "Pilates y yoga",
-    image: "weights" as const,
-  },
-];
+    name: 'Pesas de muñeca',
+    detail: 'Pilates y yoga',
+    image: 'weights' as const
+  }
+]
 </script>
 
 <template>
-  <figure ref="scene" class="scene" :class="{ 'is-paused': paused }">
+  <figure
+    ref="scene"
+    class="scene"
+    :class="{ 'is-paused': paused }"
+  >
     <div class="scene-bar">
-      <span class="scene-brand"
-        ><UIcon name="i-lucide-sparkles" aria-hidden="true" /> IA Search</span
-      >
+      <span class="scene-brand"><UIcon
+        name="i-lucide-sparkles"
+        aria-hidden="true"
+      /> IA Search</span>
       <span class="scene-caption">Tu catálogo, en conversación</span>
     </div>
     <div class="conversation">
       <div class="query">
-        <UIcon name="i-lucide-search" aria-hidden="true" />
+        <UIcon
+          name="i-lucide-search"
+          aria-hidden="true"
+        />
         <p>Busco un regalo para mi hermana. Le gusta entrenar en casa.</p>
       </div>
       <div class="answer">
-        <span class="assistant-icon"
-          ><UIcon name="i-lucide-sparkles" aria-hidden="true"
+        <span class="assistant-icon"><UIcon
+          name="i-lucide-sparkles"
+          aria-hidden="true"
         /></span>
         <div class="answer-body">
-          <span class="thinking" aria-hidden="true"><i /><i /><i /></span>
+          <span
+            class="thinking"
+            aria-hidden="true"
+          ><i /><i /><i /></span>
           <p>
-            Un regalo que siga su ritmo.<br /><span
-              >Estas opciones pueden acompañarla en su próxima rutina.</span
-            >
+            Un regalo que siga su ritmo.<br><span>Estas opciones pueden acompañarla en su próxima rutina.</span>
           </p>
         </div>
       </div>
@@ -84,7 +94,10 @@ const products = [
           <div class="product-copy">
             <strong class="product-name">{{ product.name }}</strong>
             <p>{{ product.detail }}</p>
-            <span class="product-action" aria-hidden="true">
+            <span
+              class="product-action"
+              aria-hidden="true"
+            >
               Ver detalles
               <UIcon name="i-lucide-arrow-right" />
             </span>
@@ -92,9 +105,10 @@ const products = [
         </div>
       </div>
       <div class="follow-up">
-        <UIcon name="i-lucide-message-circle" aria-hidden="true" /><span
-          >¿Preferís algo para pilates o para una rutina más intensa?</span
-        >
+        <UIcon
+          name="i-lucide-message-circle"
+          aria-hidden="true"
+        /><span>¿Preferís algo para pilates o para una rutina más intensa?</span>
       </div>
     </div>
   </figure>

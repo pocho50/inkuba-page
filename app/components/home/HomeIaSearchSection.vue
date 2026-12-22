@@ -1,25 +1,25 @@
 <script setup lang="ts">
-import { formatInlineTitle } from "~/utils/formatInlineTitle";
-import SearchScene from "~/components/iasearch/SearchScene.vue";
+import { formatInlineTitle } from '~/utils/formatInlineTitle'
+import SearchScene from '~/components/iasearch/SearchScene.vue'
 
 const props = defineProps<{
   section: {
-    headline?: string;
-    title: string;
-    description: string;
-    features: Array<{ title: string; description: string; icon: string }>;
-    link: { label: string; to: string };
-  };
-}>();
+    headline?: string
+    title: string
+    description: string
+    features: Array<{ title: string, description: string, icon: string }>
+    link: { label: string, to: string }
+  }
+}>()
 
 const links = computed(() => [
   {
     label: props.section.link.label,
     to: props.section.link.to,
-    trailingIcon: "i-lucide-arrow-right",
-    size: "xl" as const,
-  },
-]);
+    trailingIcon: 'i-lucide-arrow-right',
+    size: 'xl' as const
+  }
+])
 </script>
 
 <template>
@@ -34,7 +34,7 @@ const links = computed(() => [
     class="relative overflow-hidden"
     :ui="{
       title: 'text-left',
-      description: 'text-left',
+      description: 'text-left'
     }"
   >
     <div

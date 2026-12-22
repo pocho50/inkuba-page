@@ -1,19 +1,20 @@
 <script setup lang="ts">
-import { formatInlineTitle } from "~/utils/formatInlineTitle";
+import { formatInlineTitle } from '~/utils/formatInlineTitle'
 
-const requestURL = useRequestURL();
-const aiVideoSrc = computed(() =>
-  new URL("/video/ia-vercel.mp4", requestURL.origin).toString(),
-);
+// Used by the video in the commented-out <UCollapsible> below; restore both together.
+// const requestURL = useRequestURL()
+// const aiVideoSrc = computed(() =>
+//   new URL('/video/ia-vercel.mp4', requestURL.origin).toString()
+// )
 
 defineProps<{
   section: {
-    title: string;
-    description: string;
-    collapsibleLabel?: string;
-    features: Array<{ title: string; description: string; icon: string }>;
-  };
-}>();
+    title: string
+    description: string
+    collapsibleLabel?: string
+    features: Array<{ title: string, description: string, icon: string }>
+  }
+}>()
 </script>
 
 <template>
@@ -23,7 +24,7 @@ defineProps<{
     class="relative overflow-hidden"
     :ui="{
       title: 'text-left @container relative',
-      description: 'text-left',
+      description: 'text-left'
     }"
   >
     <div

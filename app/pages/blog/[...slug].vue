@@ -1,25 +1,25 @@
 <script setup lang="ts">
-import { formatDate } from "~/utils/formatDate";
+import { formatDate } from '~/utils/formatDate'
 
-const route = useRoute();
+const route = useRoute()
 const { data: article } = await useAsyncData(route.path, () =>
-  queryCollection("blog").path(route.path).first(),
-);
+  queryCollection('blog').path(route.path).first()
+)
 
 if (!article.value || article.value.draft) {
   throw createError({
     statusCode: 404,
-    statusMessage: "Artículo no encontrado",
-    fatal: true,
-  });
+    statusMessage: 'Artículo no encontrado',
+    fatal: true
+  })
 }
 
 useSeoMeta({
   title: article.value.title,
   ogTitle: article.value.title,
   description: article.value.description,
-  ogDescription: article.value.description,
-});
+  ogDescription: article.value.description
+})
 </script>
 
 <template>
@@ -34,7 +34,10 @@ useSeoMeta({
           to="/blog"
           class="inline-flex items-center gap-1 text-sm text-muted transition-colors duration-200 hover:text-primary"
         >
-          <UIcon name="i-lucide-arrow-left" class="size-4" />
+          <UIcon
+            name="i-lucide-arrow-left"
+            class="size-4"
+          />
           Volver al blog
         </NuxtLink>
       </div>
@@ -48,7 +51,10 @@ useSeoMeta({
               variant="subtle"
               size="sm"
             />
-            <span v-if="article?.date" class="text-xs text-muted">
+            <span
+              v-if="article?.date"
+              class="text-xs text-muted"
+            >
               {{ formatDate(article.date) }}
             </span>
           </div>
@@ -66,21 +72,33 @@ useSeoMeta({
             {{ article.description }}
           </p>
 
-          <USeparator class="mt-8" :ui="{ border: 'border-primary/20' }" />
+          <USeparator
+            class="mt-8"
+            :ui="{ border: 'border-primary/20' }"
+          />
         </header>
 
         <div class="prose prose-primary dark:prose-invert max-w-none">
-          <ContentRenderer v-if="article" :value="article" />
+          <ContentRenderer
+            v-if="article"
+            :value="article"
+          />
         </div>
 
-        <USeparator class="mt-12" :ui="{ border: 'border-primary/20' }" />
+        <USeparator
+          class="mt-12"
+          :ui="{ border: 'border-primary/20' }"
+        />
 
         <div class="mt-8 flex justify-center">
           <NuxtLink
             to="/blog"
             class="inline-flex items-center gap-2 rounded-lg border border-default px-5 py-2.5 text-sm font-medium text-muted transition-all duration-300 hover:border-primary/40 hover:text-primary"
           >
-            <UIcon name="i-lucide-arrow-left" class="size-4" />
+            <UIcon
+              name="i-lucide-arrow-left"
+              class="size-4"
+            />
             Ver todos los artículos
           </NuxtLink>
         </div>
