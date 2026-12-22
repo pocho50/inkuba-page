@@ -23,6 +23,36 @@ useSeoMeta({
 const landing = ref<HTMLElement | null>(null);
 useScrollReveal(landing);
 
+const demoVideo = ref<HTMLVideoElement | null>(null)
+let demoObserver: IntersectionObserver | undefined
+
+onMounted(() => {
+  const video = demoVideo.value
+  if (!video || !('IntersectionObserver' in window)) return
+
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
+  let shouldPlay = !reducedMotion.matches
+  let visible = false
+  demoObserver = new IntersectionObserver(([entry]) => {
+    if (!entry) return
+    if (entry.intersectionRatio >= 0.4) {
+      visible = true
+      if (shouldPlay && !reducedMotion.matches) {
+        video.play().catch(() => {
+          shouldPlay = false
+        })
+      }
+    } else if (visible) {
+      visible = false
+      shouldPlay = !video.paused
+      video.pause()
+    }
+  }, { threshold: 0.4 })
+  demoObserver.observe(video)
+})
+
+onBeforeUnmount(() => demoObserver?.disconnect())
+
 const { open: openContactModal } = useContactModal();
 
 const steps = [
@@ -279,6 +309,38 @@ const cta = {
           </div>
         </article>
       </div>
+    </section>
+
+    <section
+      id="demo"
+      class="wrap demo section-space"
+      aria-label="Demostración de IA Search"
+    >
+      <video
+        ref="demoVideo"
+        class="demo-video"
+        aria-label="IA Search en una tienda online"
+        aria-describedby="demo-description"
+        width="1600"
+        height="900"
+        poster="/video/ia-search.jpg"
+        src="/video/ia-search.mp4"
+        preload="none"
+        controls
+        muted
+        playsinline
+        loop
+      >
+        <a href="/video/ia-search.mp4">Ver la demo de IA Search</a>
+      </video>
+      <p
+        id="demo-description"
+        class="sr-only"
+      >
+        En la tienda Perfiles, un cliente pregunta por disipadores. IA Search
+        recomienda productos, compara sus medidas y usos y solicita datos de
+        contacto para que el equipo de ventas pueda asesorarlo por WhatsApp.
+      </p>
     </section>
 
     <section
@@ -969,7 +1031,24 @@ figure {
   margin-top: 6px;
 }
 
+/* Demo */
+.demo-video {
+  display: block;
+  width: 100%;
+  max-width: 1040px;
+  height: auto;
+  margin-inline: auto;
+  border-radius: clamp(12px, 2vw, 20px);
+  outline: 1px solid #e3844340;
+  box-shadow: 0 20px 56px #0004;
+}
+.demo-video:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
 /* Integrations */
+.demo,
 .integrations {
   border-top: 1px solid #ffffff15;
 }
