@@ -1,15 +1,15 @@
 <script setup lang="ts">
-import SearchScene from "~/components/iasearch/SearchScene.vue";
-import ProductVisual from "~/components/iasearch/ProductVisual.vue";
+import SearchScene from '~/components/iasearch/SearchScene.vue'
+import ProductVisual from '~/components/iasearch/ProductVisual.vue'
 
-useHead({ htmlAttrs: { lang: "es" } });
+useHead({ htmlAttrs: { lang: 'es' } })
 useSeoMeta({
-  title: "Buscador de productos con IA para Ecommerce | Inkuba",
+  title: 'Buscador de productos con IA para Ecommerce | Inkuba',
   description:
-    "Transformá la búsqueda de tu tienda online con IA. Entendé lo que buscan tus clientes, recomendá productos relevantes y generá oportunidades de venta.",
-  ogTitle: "Buscador de productos con IA para Ecommerce | Inkuba",
+    'Transformá la búsqueda de tu tienda online con IA. Entendé lo que buscan tus clientes, recomendá productos relevantes y generá oportunidades de venta.',
+  ogTitle: 'Buscador de productos con IA para Ecommerce | Inkuba',
   ogDescription:
-    "Transformá la búsqueda de tu tienda online con IA. Entendé lo que buscan tus clientes, recomendá productos relevantes y generá oportunidades de venta.",
+    'Transformá la búsqueda de tu tienda online con IA. Entendé lo que buscan tus clientes, recomendá productos relevantes y generá oportunidades de venta.',
   ogImage: 'https://inkuba.com/images/ia-search-social.png',
   ogImageWidth: 1200,
   ogImageHeight: 630,
@@ -18,10 +18,10 @@ useSeoMeta({
   twitterCard: 'summary_large_image',
   twitterImage: 'https://inkuba.com/images/ia-search-social.png',
   twitterImageAlt: 'Inkuba IA Search: buscador de productos con IA para ecommerce'
-});
+})
 
-const landing = ref<HTMLElement | null>(null);
-useScrollReveal(landing);
+const landing = ref<HTMLElement | null>(null)
+useScrollReveal(landing)
 
 const demoVideo = ref<HTMLVideoElement | null>(null)
 let demoObserver: IntersectionObserver | undefined
@@ -53,108 +53,136 @@ onMounted(() => {
 
 onBeforeUnmount(() => demoObserver?.disconnect())
 
-const { open: openContactModal } = useContactModal();
+const { open: openContactModal } = useContactModal()
 
 const steps = [
   {
-    number: "01",
-    title: "Conocemos tu negocio",
-    text: "Conversamos sobre tu catálogo, tus clientes y las consultas que recibís.",
+    number: '01',
+    title: 'Conocemos tu negocio',
+    text: 'Conversamos sobre tu catálogo, tus clientes y las consultas que recibís.'
   },
   {
-    number: "02",
-    title: "Definimos la experiencia",
-    text: "Evaluamos los datos disponibles y el alcance de la integración en tu sitio.",
+    number: '02',
+    title: 'Definimos la experiencia',
+    text: 'Evaluamos los datos disponibles y el alcance de la integración en tu sitio.'
   },
   {
-    number: "03",
-    title: "Probamos con vos",
-    text: "Revisamos búsquedas y respuestas para ajustar la experiencia antes de publicarla.",
-  },
-];
+    number: '03',
+    title: 'Probamos con vos',
+    text: 'Revisamos búsquedas y respuestas para ajustar la experiencia antes de publicarla.'
+  }
+]
 const faqs = [
   {
-    question: "¿Es un buscador o un asistente?",
+    question: '¿Es un buscador o un asistente?',
     answer:
-      "La propuesta reúne ambos: descubrir productos a partir de una necesidad y continuar la conversación para orientar la elección.",
+      'La propuesta reúne ambos: descubrir productos a partir de una necesidad y continuar la conversación para orientar la elección.'
   },
   {
-    question: "¿Se puede usar con mi catálogo?",
+    question: '¿Se puede usar con mi catálogo?',
     answer:
-      "En la demo revisamos cómo está organizado tu catálogo y qué información tenés disponible. Con eso podemos definir el alcance y los pasos de integración para tu negocio.",
+      'En la demo revisamos cómo está organizado tu catálogo y qué información tenés disponible. Con eso podemos definir el alcance y los pasos de integración para tu negocio.'
   },
   {
-    question: "¿Qué vamos a ver en la demo?",
+    question: '¿Qué vamos a ver en la demo?',
     answer:
-      "Recorremos la experiencia de búsqueda, conversamos sobre tus casos de uso y evaluamos cómo podría adaptarse a tu sitio. IA Search está en desarrollo: el alcance se define con cada proyecto.",
-  },
-];
+      'Recorremos la experiencia de búsqueda, conversamos sobre tus casos de uso y evaluamos cómo podría adaptarse a tu sitio. IA Search está en desarrollo: el alcance se define con cada proyecto.'
+  }
+]
 const cta = {
-  title: "Conocé IA Search en una demo",
+  title: 'Conocé IA Search en una demo',
   description:
-    "Descubrí cómo funciona la búsqueda inteligente y las recomendaciones de productos para tu tienda.",
-  buttonLabel: "Solicitar una demo",
+    'Descubrí cómo funciona la búsqueda inteligente y las recomendaciones de productos para tu tienda.',
+  buttonLabel: 'Solicitar una demo',
   modal: {
-    title: "Conocé IA Search",
+    title: 'Conocé IA Search',
     description:
-      "Dejanos tus datos y contanos sobre tu negocio para coordinar una demo.",
+      'Dejanos tus datos y contanos sobre tu negocio para coordinar una demo.'
   },
   form: {
-    nameLabel: "Nombre",
-    namePlaceholder: "Tu nombre",
-    emailLabel: "Email",
-    emailPlaceholder: "vos@tuempresa.com",
-    projectLabel: "Tu negocio",
+    nameLabel: 'Nombre',
+    namePlaceholder: 'Tu nombre',
+    emailLabel: 'Email',
+    emailPlaceholder: 'vos@tuempresa.com',
+    projectLabel: 'Tu negocio',
     projectPlaceholder:
-      "¿Qué productos vendés? Si tenés un sitio, compartinos el enlace.",
-    cancelLabel: "Cancelar",
-    submitLabel: "Solicitar una demo",
+      '¿Qué productos vendés? Si tenés un sitio, compartinos el enlace.',
+    cancelLabel: 'Cancelar',
+    submitLabel: 'Solicitar una demo'
   },
   successToast: {
-    title: "Solicitud recibida",
+    title: 'Solicitud recibida',
     description:
-      "Gracias por tu interés en IA Search. Te contactaremos para coordinar la demo.",
+      'Gracias por tu interés en IA Search. Te contactaremos para coordinar la demo.'
   },
   errorToast: {
-    title: "No pudimos enviar tu solicitud",
-    description: "Por favor, intentá nuevamente en unos minutos.",
-  },
-};
+    title: 'No pudimos enviar tu solicitud',
+    description: 'Por favor, intentá nuevamente en unos minutos.'
+  }
+}
 </script>
 
 <template>
-  <div ref="landing" class="ia-landing">
-    <section class="hero" aria-labelledby="ia-title">
+  <div
+    ref="landing"
+    class="ia-landing"
+  >
+    <section
+      class="hero"
+      aria-labelledby="ia-title"
+    >
       <HeroBackground
         class="hero-top-glow pointer-events-none"
         aria-hidden="true"
       />
-      <div class="hero-orb" aria-hidden="true" />
+      <div
+        class="hero-orb"
+        aria-hidden="true"
+      />
       <div class="wrap hero-layout">
         <div class="hero-copy">
-          <h1 id="ia-title" class="hero-in" style="--d: 0ms">
+          <h1
+            id="ia-title"
+            class="hero-in"
+            style="--d: 0ms"
+          >
             Buscador de productos con IA <span>para ecommerce</span>
           </h1>
-          <p class="hero-description hero-in" style="--d: 90ms">
+          <p
+            class="hero-description hero-in"
+            style="--d: 90ms"
+          >
             Tus clientes encuentran lo que necesitan, sin esfuerzo.
           </p>
-          <div class="hero-actions hero-in" style="--d: 270ms">
+          <div
+            class="hero-actions hero-in"
+            style="--d: 270ms"
+          >
             <button
               type="button"
               class="primary-link"
               @click="openContactModal"
             >
               Solicitar una demo
-              <UIcon name="i-lucide-arrow-up-right" aria-hidden="true" />
+              <UIcon
+                name="i-lucide-arrow-up-right"
+                aria-hidden="true"
+              />
             </button>
           </div>
-          <p class="hero-note hero-in" style="--d: 360ms">
+          <p
+            class="hero-note hero-in"
+            style="--d: 360ms"
+          >
             Búsqueda inteligente y recomendaciones para tu ecommerce.
           </p>
         </div>
         <div class="hero-product">
           <div class="product-callout">
-            <UIcon name="i-lucide-sparkles" aria-hidden="true" />
+            <UIcon
+              name="i-lucide-sparkles"
+              aria-hidden="true"
+            />
             <span>Entiende búsquedas complejas</span>
           </div>
           <div class="window-label">
@@ -169,11 +197,15 @@ const cta = {
           </div>
           <SearchScene />
           <div class="product-result-note">
-            <span class="result-icon"
-              ><UIcon name="i-lucide-check" aria-hidden="true"
+            <span class="result-icon"><UIcon
+              name="i-lucide-check"
+              aria-hidden="true"
             /></span>
             <span>Sugiere productos relevantes</span>
-            <UIcon name="i-lucide-move-up-right" aria-hidden="true" />
+            <UIcon
+              name="i-lucide-move-up-right"
+              aria-hidden="true"
+            />
           </div>
         </div>
       </div>
@@ -184,13 +216,16 @@ const cta = {
       class="wrap benefits section-space"
       aria-labelledby="benefits-title"
     >
-      <header class="section-heading" data-reveal>
+      <header
+        class="section-heading"
+        data-reveal
+      >
         <div>
-          <p class="eyebrow">IA SEARCH PARA TU ECOMMERCE</p>
+          <p class="eyebrow">
+            IA SEARCH PARA TU ECOMMERCE
+          </p>
           <h2 id="benefits-title">
-            Entiende lo que buscan.<br /><span
-              >Recomienda lo que necesitan.</span
-            >
+            Entiende lo que buscan.<br><span>Recomienda lo que necesitan.</span>
           </h2>
         </div>
         <p>
@@ -199,29 +234,35 @@ const cta = {
         </p>
       </header>
       <div class="benefit-grid">
-        <article class="benefit understanding" data-reveal>
+        <article
+          class="benefit understanding"
+          data-reveal
+        >
           <div class="benefit-copy">
-            <span class="chapter"
-              ><span class="chapter-icon"
-                ><UIcon name="i-lucide-search" aria-hidden="true"
-              /></span>
-              BÚSQUEDA SEMÁNTICA</span
-            >
+            <span class="chapter"><span class="chapter-icon"><UIcon
+              name="i-lucide-search"
+              aria-hidden="true"
+            /></span>
+              BÚSQUEDA SEMÁNTICA</span>
             <h3>Entiende búsquedas complejas</h3>
             <p>En lenguaje natural, como si hablaras con una persona.</p>
           </div>
           <figure class="intent-scene">
             <div class="query-bubble">
-              <UIcon name="i-lucide-search" aria-hidden="true" />
+              <UIcon
+                name="i-lucide-search"
+                aria-hidden="true"
+              />
               <p>
                 “Busco un regalo para mi hermana. Le gusta entrenar en casa.”
               </p>
             </div>
-            <div class="intent-line" aria-hidden="true" />
+            <div
+              class="intent-line"
+              aria-hidden="true"
+            />
             <div class="intent-tags">
-              <span style="--i: 0">Un regalo</span
-              ><span style="--i: 1">Entrenamiento</span
-              ><span style="--i: 2">En casa</span>
+              <span style="--i: 0">Un regalo</span><span style="--i: 1">Entrenamiento</span><span style="--i: 2">En casa</span>
             </div>
           </figure>
         </article>
@@ -231,37 +272,35 @@ const cta = {
           style="--delay: 120ms"
         >
           <div class="benefit-copy">
-            <span class="chapter"
-              ><span class="chapter-icon"
-                ><UIcon name="i-lucide-sparkles" aria-hidden="true"
-              /></span>
-              RECOMENDACIONES INTELIGENTES</span
-            >
+            <span class="chapter"><span class="chapter-icon"><UIcon
+              name="i-lucide-sparkles"
+              aria-hidden="true"
+            /></span>
+              RECOMENDACIONES INTELIGENTES</span>
             <h3>Sugiere productos relevantes</h3>
             <p>Analiza tu catálogo y encuentra las mejores opciones.</p>
           </div>
           <figure class="recommend-scene">
             <div class="recommend-products">
               <div style="--i: 0">
-                <ProductVisual product="bar" /><strong>Barra de pilates</strong
-                ><span>Para entrenar en casa</span>
+                <ProductVisual product="bar" /><strong>Barra de pilates</strong><span>Para entrenar en casa</span>
               </div>
               <div style="--i: 1">
-                <ProductVisual product="weights" /><strong
-                  >Pesas de muñeca</strong
-                ><span>Para su rutina</span>
+                <ProductVisual product="weights" /><strong>Pesas de muñeca</strong><span>Para su rutina</span>
               </div>
             </div>
           </figure>
         </article>
-        <article class="benefit opportunities" data-reveal>
+        <article
+          class="benefit opportunities"
+          data-reveal
+        >
           <div class="benefit-copy">
-            <span class="chapter"
-              ><span class="chapter-icon"
-                ><UIcon name="i-lucide-users-round" aria-hidden="true"
-              /></span>
-              CAPTACIÓN DE LEADS</span
-            >
+            <span class="chapter"><span class="chapter-icon"><UIcon
+              name="i-lucide-users-round"
+              aria-hidden="true"
+            /></span>
+              CAPTACIÓN DE LEADS</span>
             <h3>Capta leads</h3>
             <p>
               La IA solicita nombre, email y WhatsApp para que tu equipo de
@@ -272,15 +311,22 @@ const cta = {
             class="contact-scene"
             aria-label="Conversación de captación de leads"
           >
-            <div class="customer-message chat-step" style="--i: 0">
+            <div
+              class="customer-message chat-step"
+              style="--i: 0"
+            >
               <span class="speaker-label">CLIENTE</span>
               <p>
                 Me interesa equipar mi gimnasio. ¿Puede contactarme un asesor?
               </p>
             </div>
-            <div class="contact-intent chat-step" style="--i: 1">
-              <span class="contact-icon"
-                ><UIcon name="i-lucide-sparkles" aria-hidden="true"
+            <div
+              class="contact-intent chat-step"
+              style="--i: 1"
+            >
+              <span class="contact-icon"><UIcon
+                name="i-lucide-sparkles"
+                aria-hidden="true"
               /></span>
               <div>
                 <strong>IA Search</strong>
@@ -302,8 +348,14 @@ const cta = {
                 <span class="contact-value">+54 9 11 XXXX XXXX</span>.
               </p>
             </div>
-            <p class="lead-handoff chat-step" style="--i: 3">
-              <UIcon name="i-lucide-user-round-check" aria-hidden="true" />
+            <p
+              class="lead-handoff chat-step"
+              style="--i: 3"
+            >
+              <UIcon
+                name="i-lucide-user-round-check"
+                aria-hidden="true"
+              />
               Datos de contacto e interés de compra para tu equipo de ventas.
             </p>
           </div>
@@ -347,11 +399,16 @@ const cta = {
       class="wrap integrations section-space"
       aria-labelledby="integrations-title"
     >
-      <header class="section-heading" data-reveal>
+      <header
+        class="section-heading"
+        data-reveal
+      >
         <div>
-          <p class="eyebrow">INTEGRACIÓN SIMPLE</p>
+          <p class="eyebrow">
+            INTEGRACIÓN SIMPLE
+          </p>
           <h2 id="integrations-title">
-            Tu plataforma,<br /><span>nuestra integración.</span>
+            Tu plataforma,<br><span>nuestra integración.</span>
           </h2>
         </div>
         <p>
@@ -367,7 +424,10 @@ const cta = {
       >
         <li style="--i: 0">
           <span class="platform-icon">
-            <UIcon name="i-simple-icons-woocommerce" aria-hidden="true" />
+            <UIcon
+              name="i-simple-icons-woocommerce"
+              aria-hidden="true"
+            />
           </span>
           <span class="platform-copy">
             <strong>WooCommerce</strong>
@@ -376,7 +436,10 @@ const cta = {
         </li>
         <li style="--i: 1">
           <span class="platform-icon">
-            <UIcon name="i-simple-icons-shopify" aria-hidden="true" />
+            <UIcon
+              name="i-simple-icons-shopify"
+              aria-hidden="true"
+            />
           </span>
           <span class="platform-copy">
             <strong>Shopify</strong>
@@ -385,7 +448,10 @@ const cta = {
         </li>
         <li style="--i: 2">
           <span class="platform-icon">
-            <UIcon name="i-lucide-code-xml" aria-hidden="true" />
+            <UIcon
+              name="i-lucide-code-xml"
+              aria-hidden="true"
+            />
           </span>
           <span class="platform-copy">
             <strong>Desarrollos a medida</strong>
@@ -393,18 +459,30 @@ const cta = {
           </span>
         </li>
       </ul>
-      <p class="platform-note" data-reveal style="--delay: 200ms">
+      <p
+        class="platform-note"
+        data-reveal
+        style="--delay: 200ms"
+      >
         ¿Usás otra plataforma? Nos adaptamos a tu stack.
       </p>
     </section>
 
-    <section class="adoption" aria-labelledby="adoption-title">
+    <section
+      class="adoption"
+      aria-labelledby="adoption-title"
+    >
       <div class="wrap">
-        <header class="section-heading" data-reveal>
+        <header
+          class="section-heading"
+          data-reveal
+        >
           <div>
-            <p class="eyebrow">TU TIENDA, EL PUNTO DE PARTIDA</p>
+            <p class="eyebrow">
+              TU TIENDA, EL PUNTO DE PARTIDA
+            </p>
             <h2 id="adoption-title">
-              Incorporá IA Search<br /><span>a tu ecommerce.</span>
+              Incorporá IA Search<br><span>a tu ecommerce.</span>
             </h2>
           </div>
           <p>
@@ -427,12 +505,19 @@ const cta = {
       </div>
     </section>
 
-    <section class="wrap faq section-space" aria-labelledby="faq-title">
+    <section
+      class="wrap faq section-space"
+      aria-labelledby="faq-title"
+    >
       <div data-reveal>
-        <p class="eyebrow">ANTES DE CONVERSAR</p>
-        <h2 id="faq-title">Lo que querés saber.</h2>
+        <p class="eyebrow">
+          ANTES DE CONVERSAR
+        </p>
+        <h2 id="faq-title">
+          Lo que querés saber.
+        </h2>
         <p class="faq-note">
-          Cada catálogo es distinto.<br />Conversemos sobre el tuyo.
+          Cada catálogo es distinto.<br>Conversemos sobre el tuyo.
         </p>
       </div>
       <div class="faq-list">
@@ -444,8 +529,9 @@ const cta = {
         >
           <summary>
             {{ faq.question
-            }}<span class="faq-icon"
-              ><UIcon name="i-lucide-plus" aria-hidden="true"
+            }}<span class="faq-icon"><UIcon
+              name="i-lucide-plus"
+              aria-hidden="true"
             /></span>
           </summary>
           <p>{{ faq.answer }}</p>
@@ -455,7 +541,10 @@ const cta = {
 
     <USeparator />
 
-    <div id="demo" class="demo">
+    <div
+      id="demo"
+      class="demo"
+    >
       <HomeCtaSection :cta="cta" />
     </div>
   </div>

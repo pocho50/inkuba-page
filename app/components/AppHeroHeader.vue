@@ -1,9 +1,9 @@
 <script setup lang="ts">
 const props = defineProps<{
-  title: string;
-  description?: string;
-  image?: string;
-}>();
+  title: string
+  description?: string
+  image?: string
+}>()
 </script>
 
 <template>
@@ -16,8 +16,14 @@ const props = defineProps<{
       <div
         class="flex lg:flex-row flex-col items-center justify-center lg:gap-10"
       >
-        <div v-if="props.image" class="flex justify-center lg:justify-end">
-          <HeroImage :src="props.image" :alt="props.title" />
+        <div
+          v-if="props.image"
+          class="flex justify-center lg:justify-end"
+        >
+          <HeroImage
+            :src="props.image"
+            :alt="props.title"
+          />
         </div>
         <div class="text-center lg:text-left max-w-[600px]">
           <MDC

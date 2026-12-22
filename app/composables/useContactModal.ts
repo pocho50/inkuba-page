@@ -1,14 +1,14 @@
 export function useContactModal() {
-  const isOpen = useState("contact-modal-open", () => false);
+  const isOpen = useState('contact-modal-open', () => false)
   // Number of mounted components that render the contact modal
-  const hosts = useState("contact-modal-hosts", () => 0);
+  const hosts = useState('contact-modal-hosts', () => 0)
 
   const open = async () => {
     if (!hosts.value) {
-      await navigateTo("/");
+      await navigateTo('/')
     }
-    isOpen.value = true;
-  };
+    isOpen.value = true
+  }
 
-  return { isOpen, hosts, open };
+  return { isOpen, hosts, open }
 }

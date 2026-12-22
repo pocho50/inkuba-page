@@ -1,31 +1,31 @@
 <script setup lang="ts">
-const route = useRoute();
-const { open: openContactModal } = useContactModal();
+const route = useRoute()
+const { open: openContactModal } = useContactModal()
 
-const isMenuOpen = ref(false);
+const isMenuOpen = ref(false)
 
 const items = [
   {
-    label: "Inicio",
-    to: "/",
+    label: 'Inicio',
+    to: '/'
   },
   {
-    label: "IA Search",
-    to: "/ia-search",
+    label: 'IA Search',
+    to: '/ia-search'
   },
   {
-    label: "Blog",
-    to: "/blog",
-  },
-];
+    label: 'Blog',
+    to: '/blog'
+  }
+]
 
 const isActive = (item: { to: string }) =>
-  route.path === item.to && !route.hash;
+  route.path === item.to && !route.hash
 
 const onContactClick = () => {
-  isMenuOpen.value = false;
-  openContactModal();
-};
+  isMenuOpen.value = false
+  openContactModal()
+}
 </script>
 
 <template>

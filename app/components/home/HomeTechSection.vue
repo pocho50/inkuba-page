@@ -1,16 +1,16 @@
 <script setup lang="ts">
-import { formatInlineTitle } from "~/utils/formatInlineTitle";
+import { formatInlineTitle } from '~/utils/formatInlineTitle'
 
 defineProps<{
   section: {
-    title: string;
-    description: string;
-    features: any[];
+    title: string
+    description: string
+    features: Array<{ title: string, description: string, icon: string, class?: string }>
     images?: {
-      desktop?: string;
-    };
-  };
-}>();
+      desktop?: string
+    }
+  }
+}>()
 </script>
 
 <template>
@@ -22,7 +22,7 @@ defineProps<{
     orientation="horizontal"
     :ui="{
       container: 'lg:px-0 2xl:px-20 mx-0 max-w-none md:mr-10',
-      features: 'gap-0',
+      features: 'gap-0'
     }"
     reverse
   >

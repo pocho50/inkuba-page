@@ -1,25 +1,25 @@
 <script setup lang="ts">
-import { formatDate } from "~/utils/formatDate";
-import { formatInlineTitle } from "~/utils/formatInlineTitle";
+import { formatDate } from '~/utils/formatDate'
+import { formatInlineTitle } from '~/utils/formatInlineTitle'
 
 defineProps<{
   section: {
-    title: string;
-    description: string;
-    readMoreLabel: string;
-    viewAllLabel: string;
-    viewAllTo: string;
-  };
-}>();
+    title: string
+    description: string
+    readMoreLabel: string
+    viewAllLabel: string
+    viewAllTo: string
+  }
+}>()
 
-const { data: articles } = await useAsyncData("home-blog", () =>
-  queryCollection("blog")
-    .order("date", "DESC")
+const { data: articles } = await useAsyncData('home-blog', () =>
+  queryCollection('blog')
+    .order('date', 'DESC')
     .all()
-    .then((articles) =>
-      articles.filter((article) => !article.draft).slice(0, 3),
-    ),
-);
+    .then(articles =>
+      articles.filter(article => !article.draft).slice(0, 3)
+    )
+)
 </script>
 
 <template>
@@ -28,7 +28,7 @@ const { data: articles } = await useAsyncData("home-blog", () =>
     :title="section.title"
     class="relative overflow-hidden"
     :ui="{
-      description: 'text-left sm:text-center',
+      description: 'text-left sm:text-center'
     }"
   >
     <template #headline>
@@ -74,7 +74,11 @@ const { data: articles } = await useAsyncData("home-blog", () =>
 
           <div class="flex flex-1 flex-col gap-3 p-5">
             <div class="flex items-center justify-between gap-3">
-              <UBadge :label="article.category" variant="subtle" size="sm" />
+              <UBadge
+                :label="article.category"
+                variant="subtle"
+                size="sm"
+              />
               <span class="text-xs text-muted">{{
                 formatDate(article.date)
               }}</span>
@@ -94,7 +98,10 @@ const { data: articles } = await useAsyncData("home-blog", () =>
               class="mt-2 flex items-center gap-1 text-sm font-medium text-primary opacity-0 transition-all duration-300 group-hover:opacity-100 group-hover:translate-x-1"
             >
               {{ section.readMoreLabel }}
-              <UIcon name="i-lucide-arrow-right" class="size-4" />
+              <UIcon
+                name="i-lucide-arrow-right"
+                class="size-4"
+              />
             </div>
           </div>
         </NuxtLink>
@@ -106,7 +113,10 @@ const { data: articles } = await useAsyncData("home-blog", () =>
           class="inline-flex items-center gap-2 rounded-lg border border-default px-6 py-3 text-sm font-medium text-muted transition-all duration-300 hover:border-primary/40 hover:text-primary hover:shadow-md hover:shadow-primary/5"
         >
           {{ section.viewAllLabel }}
-          <UIcon name="i-lucide-arrow-right" class="size-4" />
+          <UIcon
+            name="i-lucide-arrow-right"
+            class="size-4"
+          />
         </NuxtLink>
       </div>
     </UContainer>

@@ -1,162 +1,162 @@
 <script setup lang="ts">
 type HomeCta = {
-  title: string;
-  description: string;
-  buttonLabel: string;
+  title: string
+  description: string
+  buttonLabel: string
   modal: {
-    title: string;
-    description: string;
-  };
+    title: string
+    description: string
+  }
   form: {
-    nameLabel: string;
-    namePlaceholder: string;
-    emailLabel: string;
-    emailPlaceholder: string;
-    projectLabel: string;
-    projectPlaceholder: string;
-    cancelLabel: string;
-    submitLabel: string;
-  };
+    nameLabel: string
+    namePlaceholder: string
+    emailLabel: string
+    emailPlaceholder: string
+    projectLabel: string
+    projectPlaceholder: string
+    cancelLabel: string
+    submitLabel: string
+  }
   successToast: {
-    title: string;
-    description: string;
-  };
+    title: string
+    description: string
+  }
   errorToast?: {
-    title: string;
-    description: string;
-  };
-};
+    title: string
+    description: string
+  }
+}
 
 const props = defineProps<{
-  cta: HomeCta;
-}>();
+  cta: HomeCta
+}>()
 
-const cta = computed(() => props.cta);
+const cta = computed(() => props.cta)
 
 type ContactFormState = {
-  name: string;
-  email: string;
-  project: string;
+  name: string
+  email: string
+  project: string
   // Anti-spam: honeypot field (hidden, bots will fill it)
-  website: string;
+  website: string
   // Anti-spam: math challenge answer
-  mathAnswer: string;
+  mathAnswer: string
   // Anti-spam: timestamp when form opened
-  formTimestamp: number;
-};
+  formTimestamp: number
+}
 
 type ContactFormError = {
-  name: keyof ContactFormState;
-  message: string;
-};
+  name: keyof ContactFormState
+  message: string
+}
 
 type ContactFormSubmitEvent = {
-  data: ContactFormState;
-};
+  data: ContactFormState
+}
 
-const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
 // Generate simple math challenge (1-10 + 1-10)
-const num1 = ref(Math.floor(Math.random() * 10) + 1);
-const num2 = ref(Math.floor(Math.random() * 10) + 1);
-const mathQuestion = computed(() => `${num1.value} + ${num2.value}`);
-const expectedAnswer = computed(() => num1.value + num2.value);
+const num1 = ref(Math.floor(Math.random() * 10) + 1)
+const num2 = ref(Math.floor(Math.random() * 10) + 1)
+const mathQuestion = computed(() => `${num1.value} + ${num2.value}`)
+const expectedAnswer = computed(() => num1.value + num2.value)
 
-const { isOpen: isContactModalOpen, hosts: contactModalHosts } =
-  useContactModal();
+const { isOpen: isContactModalOpen, hosts: contactModalHosts }
+  = useContactModal()
 
 onMounted(() => {
-  contactModalHosts.value++;
-});
+  contactModalHosts.value++
+})
 onBeforeUnmount(() => {
-  contactModalHosts.value--;
-});
+  contactModalHosts.value--
+})
 
 const contactForm = reactive({
-  name: "",
-  email: "",
-  project: "",
-  website: "", // honeypot - should remain empty
-  mathAnswer: "",
-  formTimestamp: 0,
-});
-const isSubmitting = ref(false);
+  name: '',
+  email: '',
+  project: '',
+  website: '', // honeypot - should remain empty
+  mathAnswer: '',
+  formTimestamp: 0
+})
+const isSubmitting = ref(false)
 
-const toast = useToast();
+const toast = useToast()
 
 // Reset math challenge when modal opens
 watch(
   isContactModalOpen,
   (isOpen) => {
     if (isOpen) {
-      num1.value = Math.floor(Math.random() * 10) + 1;
-      num2.value = Math.floor(Math.random() * 10) + 1;
-      contactForm.formTimestamp = Date.now();
-      contactForm.website = "";
-      contactForm.mathAnswer = "";
+      num1.value = Math.floor(Math.random() * 10) + 1
+      num2.value = Math.floor(Math.random() * 10) + 1
+      contactForm.formTimestamp = Date.now()
+      contactForm.website = ''
+      contactForm.mathAnswer = ''
     }
   },
-  { immediate: true },
-);
+  { immediate: true }
+)
 
 const validate = (state: ContactFormState): ContactFormError[] => {
-  const errors: ContactFormError[] = [];
+  const errors: ContactFormError[] = []
 
   if (!state.name.trim()) {
-    errors.push({ name: "name", message: "Este campo es obligatorio" });
+    errors.push({ name: 'name', message: 'Este campo es obligatorio' })
   }
 
   if (!state.email.trim()) {
-    errors.push({ name: "email", message: "Este campo es obligatorio" });
+    errors.push({ name: 'email', message: 'Este campo es obligatorio' })
   } else if (!emailRegex.test(state.email)) {
-    errors.push({ name: "email", message: "Email inválido" });
+    errors.push({ name: 'email', message: 'Email inválido' })
   }
 
   if (!state.project.trim()) {
-    errors.push({ name: "project", message: "Este campo es obligatorio" });
+    errors.push({ name: 'project', message: 'Este campo es obligatorio' })
   }
 
   if (!state.mathAnswer) {
-    errors.push({ name: "mathAnswer", message: "Responde la verificación" });
+    errors.push({ name: 'mathAnswer', message: 'Responde la verificación' })
   } else if (Number(state.mathAnswer) !== expectedAnswer.value) {
-    errors.push({ name: "mathAnswer", message: "Respuesta incorrecta" });
+    errors.push({ name: 'mathAnswer', message: 'Respuesta incorrecta' })
   }
 
-  return errors;
-};
+  return errors
+}
 
 const onContactSubmit = async (event: ContactFormSubmitEvent) => {
   if (isSubmitting.value) {
-    return;
+    return
   }
 
   // Anti-spam checks (server will also validate)
-  const fillTime = Date.now() - event.data.formTimestamp;
+  const fillTime = Date.now() - event.data.formTimestamp
   if (fillTime < 3000) {
     // Less than 3 seconds = likely bot
     toast.add({
-      title: "Error",
-      description: "Por favor, toma tu tiempo para completar el formulario.",
-      color: "error",
-    });
-    return;
+      title: 'Error',
+      description: 'Por favor, toma tu tiempo para completar el formulario.',
+      color: 'error'
+    })
+    return
   }
 
   if (event.data.website) {
     // Honeypot triggered - silently fail to not tip off bots
     toast.add({
-      title: "Error",
-      description: "No pudimos enviar el formulario. Intenta nuevamente.",
-      color: "error",
-    });
-    return;
+      title: 'Error',
+      description: 'No pudimos enviar el formulario. Intenta nuevamente.',
+      color: 'error'
+    })
+    return
   }
 
-  isSubmitting.value = true;
+  isSubmitting.value = true
 
   try {
-    await $fetch("/api/contact", {
-      method: "POST",
+    await $fetch('/api/contact', {
+      method: 'POST',
       body: {
         name: event.data.name,
         email: event.data.email,
@@ -164,40 +164,40 @@ const onContactSubmit = async (event: ContactFormSubmitEvent) => {
         website: event.data.website,
         mathAnswer: parseInt(event.data.mathAnswer),
         expectedAnswer: expectedAnswer.value,
-        formTimestamp: event.data.formTimestamp,
-      },
-    });
+        formTimestamp: event.data.formTimestamp
+      }
+    })
 
-    const successToast = cta.value.successToast;
+    const successToast = cta.value.successToast
 
     toast.add({
-      title: successToast?.title || "Formulario enviado",
+      title: successToast?.title || 'Formulario enviado',
       description:
-        successToast?.description ||
-        "Te contactaremos en menos de 24 horas hábiles.",
-      color: "success",
-    });
+        successToast?.description
+        || 'Te contactaremos en menos de 24 horas hábiles.',
+      color: 'success'
+    })
 
-    isContactModalOpen.value = false;
-    contactForm.name = "";
-    contactForm.email = "";
-    contactForm.project = "";
-    contactForm.website = "";
-    contactForm.mathAnswer = "";
-    contactForm.formTimestamp = 0;
+    isContactModalOpen.value = false
+    contactForm.name = ''
+    contactForm.email = ''
+    contactForm.project = ''
+    contactForm.website = ''
+    contactForm.mathAnswer = ''
+    contactForm.formTimestamp = 0
   } catch {
-    const errorToast = cta.value.errorToast;
+    const errorToast = cta.value.errorToast
 
     toast.add({
-      title: errorToast?.title || "No pudimos enviar el formulario",
+      title: errorToast?.title || 'No pudimos enviar el formulario',
       description:
-        errorToast?.description || "Intentalo nuevamente en unos minutos.",
-      color: "error",
-    });
+        errorToast?.description || 'Intentalo nuevamente en unos minutos.',
+      color: 'error'
+    })
   } finally {
-    isSubmitting.value = false;
+    isSubmitting.value = false
   }
-};
+}
 </script>
 
 <template>
@@ -248,7 +248,10 @@ const onContactSubmit = async (event: ContactFormSubmitEvent) => {
         @submit="onContactSubmit"
       >
         <!-- Honeypot: hidden field for bots -->
-        <div class="hidden" aria-hidden="true">
+        <div
+          class="hidden"
+          aria-hidden="true"
+        >
           <UInput
             v-model="contactForm.website"
             tabindex="-1"
@@ -256,7 +259,11 @@ const onContactSubmit = async (event: ContactFormSubmitEvent) => {
           />
         </div>
 
-        <UFormField :label="cta.form?.nameLabel || ''" name="name" required>
+        <UFormField
+          :label="cta.form?.nameLabel || ''"
+          name="name"
+          required
+        >
           <UInput
             v-model="contactForm.name"
             :placeholder="cta.form?.namePlaceholder || ''"
@@ -264,7 +271,11 @@ const onContactSubmit = async (event: ContactFormSubmitEvent) => {
           />
         </UFormField>
 
-        <UFormField :label="cta.form?.emailLabel || ''" name="email" required>
+        <UFormField
+          :label="cta.form?.emailLabel || ''"
+          name="email"
+          required
+        >
           <UInput
             v-model="contactForm.email"
             type="email"
